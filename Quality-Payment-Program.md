@@ -1,21 +1,21 @@
 # Quality Payment Program
 
-The Centers for Medicare & Medicaid Services (CMS) launched the Quality Payment Program (QPP) in 2017, the goal of which was to reward improved patient outcomes and drive fundamental movement toward a value-based system of care. 
+The Centers for Medicare & Medicaid Services (CMS) launched the **Quality Payment Program** (QPP) in 2017, the goal of which was to reward improved patient outcomes and drive fundamental movement toward a value-based system of care. 
 
-The program offers 2 payment tracks: the Merit-based Incentive Payment System (MIPS) and Advanced Alternative Payment Models (APMs).  
+The program offers 2 payment tracks: the **Merit-based Incentive Payment System** (MIPS) and **Advanced Alternative Payment Models** (APMs).  
 
 The **MIPS track** streamlined three legacy CMS programs: 
 
    1. Physician Quality Reporting System (PQRS)
    2. Value-Based Payment Modifier
-   3. Medicare Electronic Health Record (EHR) Incentive (or Meaningful Use) Program
+   3. Medicare Electronic Health Record (EHR) Incentive (or **Meaningful Use**) Program
 
 Clinicians are evaluated and receive payment adjustments based on their overall performance in up to four performance categories:  
 
    1. Quality  
    2. Cost  
-   3. Improvement Activities  
-   4. Promoting Interoperability  
+   3. Improvement Activities (IA)  
+   4. Promoting Interoperability (PI)  
 
 Clinicians who were eligible for MIPS in the 2021 performance year will receive a payment adjustment during the 2023 payment year — positive, neutral, or negative — based on their performance in 2021. The MIPS track pertains only to providers of professional services paid under Medicare Part B.
 
@@ -27,63 +27,7 @@ Eligible clinicians with QP status are also excluded from MIPS. If an eligible c
 
 MIPS tracks data in four performance categories: Quality, Cost, Improvement Activities, and Promoting Interoperability. Each category is weighted and contributes to a MIPS eligible clinician’s or group’s final score.
 
-MIPS Year 7 (2023) performance categories and weights in the final score are:
-
-```{r}
-#| code-fold: true
-dplyr::tibble(
-  CATEGORY = c("**COST**", 
-                             "**QUALITY**", 
-                             "**IMPROVEMENT ACTIVITIES**", 
-                             "**PROMOTING INTEROPERABILITY**"),
-  WEIGHT = c(0.3, 0.3, 0.15, 0.25),
-  REQUIREMENTS = c("No reporting requirement, as data are pulled from administrative claims.<br><br>
-                               <b>To be scored:</b><br><ul><li>25 total cost measures</li><li>23 MIPS Episode-Based Cost Measures</li></ul>",
-                               "Report a full year of data on 6 measures, including 1 Outcome or High Priority Measure, or all measures in a Specialty Measure Set",
-                               "<b>Groups of 16+ Clinicians:</b> Report on a minimum of 4 medium weighted activities or 2 high-weighted activities for at least a continuous 90-day period<br><br><b>Small practices (15 or fewer clinicians):</b> Report 1 high-weighted or 2 medium-weighted activities for at least a continuous 90-day period",
-                               "<ol type='1'>
-                               <li>Use <b>2015 Edition Certified EHR Technology</b> for more than 90 consecutive days in the performance period.</li>
-                               <li>Submit a <b>Yes</b> to the <i>Prevention of Information Blocking Attestation.</i></li>
-                               <li>Submit a <b>Yes</b> to the <i>ONC Direct Review Attestation.</i></li>
-                               <li>Submit a <b>Yes</b> to the unscored <i>Safety Assurance Factors for EHR Resilience (SAFER) Guides</i> measure.</li>
-                               <li>Submit a <b>Yes</b> to the <i>Security Risk Analysis</i> measure.</li>
-                               <li>Report the 5 or 6 measures or claim exclusions.</li>
-                               </ol>"),
-  "SUBMISSION OPTIONS" = c(
-    #COST
-    "<ul><li>INDIVIDUAL</li><ul><li>Administrative Claims</li></ul></li>
-    <li>GROUP<ul><li>Administrative Claims</li></ul></li></ul>",
-    #QUALITY                  
-    "<ul><li>INDIVIDUAL</li><ul><li>QCDR</li><li>Qualified Registry</li>
-    <li>EHR</li><li>Administrative Claims</li></ul></li>
-    <li>GROUP<ul><li>QCDR</li><li>Qualified Registry</li>
-    <li>EHR</li><li>Administrative Claims</li><li>CMS Web Interface</li>
-    <li>CAHPS for MIPS</li></ul></li></ul>",
-    #IMPROVEMENT ACTIVITIES
-    "<ul><li>INDIVIDUAL</li><ul><li>QCDR</li><li>Qualified Registry</li>
-    <li>EHR</li><li>Direct Attestation</li></ul></li>
-    <li>GROUP<ul><li>QCDR</li><li>Qualified Registry</li>
-    <li>EHR</li><li>CMS Web Interface</li>
-    <li>Direct Attestation</li></ul></li></ul>",
-    #PROMOTING INTEROPERABILITY
-    "<ul><li>INDIVIDUAL</li><ul><li>QCDR</li>
-    <li>Qualified Registry</li><li>EHR</li>
-    <li>Direct Attestation</li></ul></li>
-    <li>GROUP<ul><li>QCDR</li><li>Qualified Registry</li>
-    <li>EHR</li><li>CMS Web Interface</li>
-    <li>Direct Attestation</li></ul></li></ul>")) |> 
-  gt::gt(rowname_col = "CATEGORY") |> 
-  gt::fmt_markdown() |> 
-  gt::fmt_percent(columns = "WEIGHT", 
-                  decimals = 0) |> 
-  gt::cols_align("left") |>  
-  gt::tab_header(title = gt::md("**2023 REPORTING REQUIREMENTS:**"),
-                 subtitle = gt::md("MIPS PERFORMANCE CATEGORIES")) |> 
-  gt::opt_align_table_header("left") |> 
-  gt::opt_stylize(color = "red") |> 
-  gt::opt_table_outline() |> 
-  gt::tab_options(table_body.hlines.style = "dashed")
-```
+MIPS Year 7 (2023) performance categories and weights in the final score are??
 
 ### Cost
 
@@ -111,19 +55,18 @@ The Improvement Activities category is worth 15 percent of the MIPS final score.
 
 ### Promoting Interoperability
 
-Promoting Interoperability, formerly called Advancing Care Information, requires the meaningful use of certified electronic health record technology (CEHRT), promoting the secure exchange of health information. The foremost intention driving this category is to create a patient-driven healthcare system where patients have the information needed to become active healthcare consumers.
+Promoting Interoperability, formerly called _Advancing Care Information_ (ACI), requires the meaningful use of certified electronic health record technology (CEHRT), promoting the secure exchange of health information. The foremost intention driving this category is to create a patient-driven healthcare system where patients have the information needed to become active healthcare consumers.
 
 Promoting Interoperability is worth 25 percent of the MIPS final score for most providers. In some cases, a provider may qualify for an exception from this MIPS category. If granted an exception in performance year 2023, the Promoting Interoperability category will be re-weighted to 0 percent, and the Quality performance category will be increased by 25 percent to 55 percent.
 
 The following providers will have automatic re-weighting for the 2023 performance period:
-
-   * Clinical social workers
-   * Physical therapists
-   * Occupational therapists
-   * Qualified speech-language pathologists
-   * Qualified audiologists
-   * Clinical psychologists
-   * Registered dieticians or nutrition professionals.
+>    * Clinical social workers
+>    * Physical therapists
+>    * Occupational therapists
+>    * Qualified speech-language pathologists
+>    * Qualified audiologists
+>    * Clinical psychologists
+>    * Registered dieticians or nutrition professionals.
 
 Small practices will also continue to qualify for automatic re-weighting in performance year 2023. There is no need to submit a Promoting Interoperability Hardship Exception application.
 
@@ -133,38 +76,13 @@ MIPS scores assess an eligible clinician’s overall performance in the four MIP
 
 The performance threshold defines the score required to earn a neutral to positive payment adjustment for a given year.
 
-   * Scores below the performance threshold result in a negative payment adjustment.
-   * Scores at the performance threshold result in a neutral payment adjustment.
-   Scores above the performance threshold result in a positive payment adjustment.
+   * Scores _below_ the performance threshold result in a _**negative**_ payment adjustment.
+   * Scores at the performance threshold result in a _**neutral**_ payment adjustment.
+   * Scores _above_ the performance threshold result in a _**positive**_ payment adjustment.
 
 The 2023 MIPS performance threshold remains at 75 points. This is the minimum final score needed to avoid a downward payment adjustment to Medicare Part B claims in 2025.
 
-```{r}
-#| code-fold: true
-dplyr::tibble(
-  w = c("YEAR"),
-  x = c(1:7),
-  Year = c(2017:2023),
-  y = c(3, 15, 30, 45, 60, 75, 75),
-  z = c("points")) |> 
-  tidyr::unite("qpp", w:x, sep = " ") |> 
-  tidyr::unite("Threshold", y:z, sep = " ") |> 
-  gt::gt(rowname_col = "qpp") |> 
-  gt::cols_align("center") |> 
-  gt::tab_header(title = gt::md("**MIPS PERFORMANCE** THRESHOLD SCORES")) |> 
-  gt::opt_align_table_header("left") |> 
-  gt::opt_stylize(color = "red") |> 
-  gt::opt_table_outline() |> 
-  gt::tab_footnote(
-    footnote = gt::md("Earned by submitting a single Quality measure or attesting<br>to performing one improvement activity for 90 days."), 
-    locations = gt::cells_body(columns = Threshold,
-                               rows = Year == 2017)) |> 
-  gt::tab_footnote(
-    footnote = "Achieved through multiple pathways.", 
-    locations = gt::cells_body(columns = Threshold,
-                               rows = Year != 2017)) |> 
-  gt::opt_footnote_marks(marks = "letters")
-```
+
 
 
 ### Bonus Points
@@ -174,25 +92,6 @@ The 2022 performance year was the last year for an additional performance thresh
 ### Performance/Payment Timeline
 
 Based on a provider’s MIPS performance score, a payment adjustment is applied to the Medicare payment of every Part B item and service billed by the provider. The payment adjustment is received in the payment year, two years after the performance year.
-
-```{r}
-dplyr::tibble(
-  Year = c(2017:2023),
-  x = c("Year"),
-  perf = c(1:7),
-  y = c(NA, NA, rep("Year", 5)),
-  pay = c(NA, NA, 1:5)) |> 
-  tidyr::unite("Performance", x:perf, sep = " ") |> 
-  tidyr::unite("Payment", y:pay, sep = " ", na.rm = TRUE) |> 
-  dplyr::mutate(Payment = dplyr::na_if(Payment, "")) |> 
-  gt::gt(rowname_col = "Year") |> 
-  gt::cols_align("center") |> 
-  gt::tab_header(title = gt::md("**TWO-YEAR** PERFORMANCE-PAYMENT GAP")) |> 
-  gt::opt_align_table_header("left") |> 
-  gt::opt_stylize(color = "red") |> 
-  gt::opt_table_outline() |> 
-  gt::sub_missing()
-```
 
 ### MIPS Rewards
 
